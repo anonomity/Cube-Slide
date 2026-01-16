@@ -1,0 +1,64 @@
+[gd_scene load_steps=6 format=3 uid="uid://b8dbss0lstdu4"]
+
+[ext_resource type="Script" uid="uid://bkojppvvcex0r" path="res://cube.gd" id="1_jbd7x"]
+[ext_resource type="Texture2D" uid="uid://bbii8u78a7og4" path="res://dice_unwrap.png" id="2_wd2d1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jbd7x"]
+albedo_texture = ExtResource("2_wd2d1")
+
+[sub_resource type="BoxMesh" id="BoxMesh_xc3wn"]
+material = SubResource("StandardMaterial3D_jbd7x")
+size = Vector3(0.4, 0.4, 0.4)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jbd7x"]
+points = PackedVector3Array(-0.19999999, -0.19999991, -0.19999991, 0.19999073, 0.19999999, 0.19999999, 0.19999073, 0.19999999, -0.19999999, 0.19999073, -0.19999999, 0.19999999, -0.19999999, 0.19999991, 0.19999991, 0.19999073, -0.19999999, -0.19999999, -0.19999999, 0.19999991, -0.19999991, -0.19999999, -0.19999991, 0.19999991)
+
+[node name="cube" type="CharacterBody3D"]
+collision_layer = 3
+script = ExtResource("1_jbd7x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_xc3wn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_jbd7x")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_right = 160.0
+offset_bottom = 110.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 70
+text = "123"
+horizontal_alignment = 1
+
+[node name="resetLabel" type="Label" parent="CanvasLayer"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -575.0
+offset_top = -55.0
+offset_right = 571.0
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "press r to restart game "
+horizontal_alignment = 1
